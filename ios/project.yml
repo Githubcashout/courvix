@@ -1,0 +1,36 @@
+name: Courvix
+options:
+  bundleIdPrefix: network.courvix
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "4.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"            # iPhone only
+    ENABLE_BITCODE: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  Courvix:
+    type: application
+    platform: iOS
+    sources:
+      # Swift, Info.plist, LaunchScreen and the asset catalog
+      - path: Courvix
+        excludes:
+          - "Resources/**"
+      # Folder reference: keeps the directory structure so the bundle gets
+      # web/index.html, which is what BundleSchemeHandler looks for first.
+      - path: Courvix/Resources/web
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: network.courvix.app
+        PRODUCT_NAME: Courvix
+        INFOPLIST_FILE: Courvix/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: ""
+        CODE_SIGN_STYLE: Automatic
